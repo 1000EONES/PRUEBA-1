@@ -1,0 +1,139 @@
+                    <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retosfera — Retos de Sostenibilidad para FP</title>
+  <meta name="description" content="Retosfera propone retos de sostenibilidad a alumnos de Formación Profesional para aprender con proyectos reales." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Retosfera</h1>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#retos">Retos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+        <button id="btn-proponer" class="btn primary">Proponer reto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h2>Retos de sostenibilidad para Formación Profesional</h2>
+            <p>Diseña, construye y presenta soluciones reales a problemas ambientales y sociales. Retos colaborativos, evaluación por competencias y reconocimiento.</p>
+            <div class="hero-cta">
+              <a href="#retos" class="btn primary">Ver retos disponibles</a>
+              <button id="btn-crear-retos" class="btn">Soy docente</button>
+            </div>
+          </div>
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Estudiantes trabajando en proyecto" />
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="container how-it-works">
+      <h3>Cómo funciona</h3>
+      <div class="steps">
+        <div class="step">
+          <h4>1. Selecciona un reto</h4>
+          <p>Explora retos clasificados por materia, duración y competencias.</p>
+        </div>
+        <div class="step">
+          <h4>2. Forma equipo</h4>
+          <p>Registra tu equipo y asigna roles (coordinador, diseñador, desarrollador, comunicación).</p>
+        </div>
+        <div class="step">
+          <h4>3. Desarrolla y entrega</h4>
+          <p>Sube entregables, documentación y evidencias. Evalúa aprendizajes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="retos" class="container retos-section">
+      <div class="section-header">
+        <h3>Retos disponibles</h3>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Buscar por palabra clave, materia o ciudad" aria-label="Buscar retos" />
+          <select id="filtro-duracion" aria-label="Filtrar por duración">
+            <option value="">Duración (todos)</option>
+            <option value="corto">Corto (&lt; 2 semanas)</option>
+            <option value="medio">Medio (2-8 semanas)</option>
+            <option value="largo">Largo (&gt; 8 semanas)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="retos-list" class="retos-list" aria-live="polite">
+        <!-- Cards generadas por JS -->
+      </div>
+    </section>
+
+    <section id="contacto" class="container contacto">
+      <h3>Contacto</h3>
+      <p>¿Eres empresa, ayuntamiento o docente y quieres lanzar un reto? Escríbenos.</p>
+      <form id="contact-form" class="contact-form" aria-label="Formulario de contacto">
+        <input type="text" id="contact-name" placeholder="Nombre" required />
+        <input type="email" id="contact-email" placeholder="Correo electrónico" required />
+        <textarea id="contact-message" rows="4" placeholder="Mensaje"></textarea>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Retosfera — Educación y sostenibilidad</p>
+      <nav class="footer-nav" aria-label="Enlaces de pie de página">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Modal Proponer reto / enviar propuesta -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" aria-label="Cerrar">&times;</button>
+      <h4 id="modal-title">Proponer reto / Enviar propuesta</h4>
+      <form id="proposal-form" class="proposal-form">
+        <label>
+          Título
+          <input type="text" id="p-title" required />
+        </label>
+        <label>
+          Materia / Grado
+          <input type="text" id="p-subject" />
+        </label>
+        <label>
+          Duración
+          <select id="p-duration">
+            <option value="corto">Corto</option>
+            <option value="medio">Medio</option>
+            <option value="largo">Largo</option>
+          </select>
+        </label>
+        <label>
+          Descripción
+          <textarea id="p-desc" rows="4"></textarea>
+        </label>
+        <label>
+          Ciudad / Localización
+          <input type="text" id="p-location" />
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Enviar</button>
+          <button type="button" id="modal-cancel" class="btn">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
